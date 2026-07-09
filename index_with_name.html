@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>التقرير اليومي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+body{margin:0;font-family:Cairo,sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);display:flex;justify-content:center;padding:40px}
+#report{width:800px;background:#ffffffee;border-radius:24px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h1{text-align:center;color:#0b6b45}h2{color:#0b6b45}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+textarea,input[type=date]{width:100%;padding:12px;border-radius:10px;border:1px solid #bbb;box-sizing:border-box}
+textarea{height:90px}
+button{padding:14px 22px;border:none;border-radius:12px;background:#0b6b45;color:#fff;font-size:16px;cursor:pointer}
+.actions{text-align:center;margin-top:20px}
+</style></head><body>
+<div id="report">
+<h1>🕌 التقرير اليومي</h1><p style="text-align:center;font-weight:bold;color:#555;">إعداد: نجاد</p>
+<h2>📅 التاريخ</h2><input id="date" type="date"/>
+<h2>الصلوات في المسجد</h2>
+<div class="grid">
+<label><input type="checkbox"/> الفجر</label>
+<label><input type="checkbox"/> الظهر</label>
+<label><input type="checkbox"/> العصر</label>
+<label><input type="checkbox"/> المغرب</label>
+<label><input type="checkbox"/> العشاء</label>
+</div>
+<h2>📖 مقدار الحفظ</h2><textarea></textarea>
+<h2>📚 مقدار المطالعة</h2><textarea></textarea>
+<div class="actions"><button id="download">📸 حفظ كصورة عالية الجودة</button></div>
+</div>
+<script>
+date.valueAsDate=new Date();
+download.onclick=()=>html2canvas(report,{scale:4,useCORS:true,backgroundColor:'#fff'}).then(c=>{let a=document.createElement('a');a.download='daily_report.png';a.href=c.toDataURL('image/png');a.click();});
+</script></body></html>
